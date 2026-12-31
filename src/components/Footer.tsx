@@ -44,7 +44,7 @@ export function Footer() {
           <div className="lg:col-span-5">
             <a
               href="#top"
-              className="inline-block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-yellow"
+              className="inline-block rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-pink-soft"
             >
               <StudywalkLogo variant="dark" showTagline={true} compact={true} />
             </a>
@@ -56,16 +56,16 @@ export function Footer() {
             <div className="mt-5 flex flex-col gap-2 text-[14px]">
               <a
                 href={CONTACT_INFO.phoneHref}
-                className="inline-flex w-fit items-center gap-2 text-slate-200 transition-colors hover:text-brand-yellow tabular-nums"
+                className="inline-flex w-fit items-center gap-2 text-slate-200 transition-colors hover:text-brand-pink-soft tabular-nums"
               >
-                <Phone className="h-4 w-4 text-brand-yellow" aria-hidden="true" />
+                <Phone className="h-4 w-4 text-brand-pink-soft" aria-hidden="true" />
                 {CONTACT_INFO.phoneDisplay}
               </a>
               <a
                 href={CONTACT_INFO.emailHref}
-                className="inline-flex w-fit items-center gap-2 text-slate-200 transition-colors hover:text-brand-yellow"
+                className="inline-flex w-fit items-center gap-2 text-slate-200 transition-colors hover:text-brand-pink-soft"
               >
-                <Mail className="h-4 w-4 text-brand-yellow" aria-hidden="true" />
+                <Mail className="h-4 w-4 text-brand-pink-soft" aria-hidden="true" />
                 {CONTACT_INFO.email}
               </a>
             </div>
@@ -79,7 +79,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   aria-label={`Studywalk on ${item.label}`}
                   title={item.label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-slate-200 transition-colors hover:border-brand-yellow hover:bg-brand-yellow hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-brand-yellow"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-slate-200 transition-colors hover:border-brand-pink-soft hover:bg-brand-pink-soft hover:text-brand-navy focus-visible:outline-2 focus-visible:outline-brand-pink-soft"
                 >
                   {renderSocialIcon(item.id)}
                 </a>
@@ -97,7 +97,7 @@ export function Footer() {
                   <a
                     key={link.href}
                     href={link.href}
-                    className="text-[14px] text-slate-300 transition-colors hover:text-brand-yellow"
+                    className="text-[14px] text-slate-300 transition-colors hover:text-brand-pink-soft"
                   >
                     {link.label}
                   </a>
@@ -116,12 +116,12 @@ export function Footer() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[14px] text-slate-300 transition-colors hover:text-brand-yellow"
+                    className="inline-flex items-center gap-1.5 text-[14px] text-slate-300 transition-colors hover:text-brand-pink-soft"
                   >
                     <span>
                       {item.name}
                       {typeof item.rating === 'number' && (
-                        <span className="ml-1.5 text-[12.5px] font-semibold text-brand-yellow tabular-nums">
+                        <span className="ml-1.5 text-[12.5px] font-semibold text-brand-pink-soft tabular-nums">
                           {item.rating.toFixed(1)}/5
                         </span>
                       )}
@@ -133,7 +133,7 @@ export function Footer() {
                   href={CONTACT_INFO.crunchbaseUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[14px] text-slate-300 transition-colors hover:text-brand-yellow"
+                  className="inline-flex items-center gap-1.5 text-[14px] text-slate-300 transition-colors hover:text-brand-pink-soft"
                 >
                   Crunchbase (Pooja Jain)
                   <ExternalLink className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />

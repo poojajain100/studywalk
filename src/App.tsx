@@ -6,13 +6,10 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Programs } from './components/Programs';
 import { Tutor } from './components/Tutor';
-import type { DeliveryModeId, ProgramId } from './data/studywalk';
+import type { ProgramId } from './data/studywalk';
 
 export default function App() {
-  const [selectedProgram, setSelectedProgram] =
-    useState<ProgramId>('class-9-12');
-  const [selectedMode, setSelectedMode] =
-    useState<DeliveryModeId>('face-to-face');
+  const [selectedProgram, setSelectedProgram] = useState<ProgramId | ''>('');
   const nameInputRef = useRef<HTMLInputElement | null>(null);
 
   const scrollToContact = () => {
@@ -30,11 +27,6 @@ export default function App() {
     scrollToContact();
   };
 
-  const handleSelectMode = (modeId: DeliveryModeId) => {
-    setSelectedMode(modeId);
-    scrollToContact();
-  };
-
   return (
     <div className="min-h-screen bg-white text-brand-navy">
       <Header onBookDemoClick={scrollToContact} />
@@ -42,15 +34,13 @@ export default function App() {
         <Hero onBookDemoClick={scrollToContact} />
         <Programs
           onSelectProgram={handleSelectProgram}
-          onSelectMode={handleSelectMode}
+          onBookDemoClick={scrollToContact}
         />
         <About />
         <Tutor />
         <Contact
           selectedProgram={selectedProgram}
-          selectedMode={selectedMode}
           onProgramChange={setSelectedProgram}
-          onModeChange={setSelectedMode}
           nameInputRef={nameInputRef}
         />
       </main>

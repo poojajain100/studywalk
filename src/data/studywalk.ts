@@ -61,7 +61,7 @@ export const HERO_HIGHLIGHTS: HeroHighlight[] = [
   {
     id: 'experience',
     value: '10+ yrs',
-    label: 'teaching & industry experience',
+    label: 'Teaching & industry experience',
   },
   {
     id: 'rank',
@@ -71,78 +71,57 @@ export const HERO_HIGHLIGHTS: HeroHighlight[] = [
   {
     id: 'levels',
     value: 'Nursery–PG',
-    label: 'levels covered',
+    label: 'Levels covered',
   },
   {
     id: 'attention',
     value: '1:1 care',
-    label: 'one student at a time',
+    label: 'One student at a time',
   },
 ];
 
 export const PROGRAMS: ProgramItem[] = [
   {
     id: 'nursery-8',
-    stage: 'Nursery–8th',
+    stage: 'NURSERY – 8TH',
     subject: 'All Subjects',
     summary:
       'A calm, steady base across school subjects with joyful curiosity and daily study habits.',
     points: [
       'English, Hindi, Maths, Science & EVS',
-      'Activity-based early learning',
-      'Homework support',
-      'Reading, writing and number skills',
+      'Playful, activity-based early learning',
+      'Homework support & regular practice',
+      'Strong reading, writing & number skills',
     ],
-    selectLabel: 'Book demo for Nursery–8th',
+    selectLabel: 'Enquire about this program',
   },
   {
     id: 'class-9-12',
-    stage: '9th–12th',
+    stage: '9TH – 12TH',
     subject: 'Mathematics',
     summary:
       'Structured problem solving designed to build lasting exam confidence without guesswork.',
     points: [
-      'CBSE/ICSE/State board syllabus',
-      'Concepts before rote methods',
-      'Board-exam practice and mock tests',
-      'Doubt clearing',
+      'Complete CBSE / ICSE / State board syllabus',
+      'Concept clarity before rote methods',
+      'Board-exam pattern practice & mock tests',
+      'Doubt-clearing after every session',
     ],
-    selectLabel: 'Book demo for 9th–12th',
+    selectLabel: 'Enquire about this program',
   },
   {
     id: 'grad-pg',
-    stage: 'Graduation & PG',
+    stage: 'GRADUATION – POST GRADUATION',
     subject: 'Statistics',
     summary:
       'Rigorous university-level coaching linking mathematical theory to real statistical reasoning.',
     points: [
-      'Probability, inference, regression',
-      'Design of experiments and sampling',
-      'University exam preparation',
+      'Probability, inference & regression',
+      'Design of experiments & sampling',
+      'University exam & semester preparation',
       'Taught by a DU Statistics postgraduate',
     ],
-    selectLabel: 'Book demo for Grad & PG',
-  },
-];
-
-export const DELIVERY_MODES: DeliveryModeItem[] = [
-  {
-    id: 'face-to-face',
-    title: 'Face to face',
-    subtitle: '1:1 in Ashok Vihar, Delhi',
-    description:
-      'In-person one-on-one sessions in a focused, distraction-free study setting with direct notebook feedback.',
-    detail: 'Ideal for students nearby who thrive with physical whiteboard work and routine structure.',
-    selectLabel: 'Request in-person class',
-  },
-  {
-    id: 'online',
-    title: 'Online',
-    subtitle: 'live 1:1 everywhere else',
-    description:
-      'Interactive live classes with shared digital notes, worked examples, and flexible scheduling across time zones.',
-    detail: 'Built for students across India and overseas seeking the exact same personal attention.',
-    selectLabel: 'Request online class',
+    selectLabel: 'Enquire about this program',
   },
 ];
 
@@ -151,22 +130,19 @@ export const ABOUT_PILLARS: AboutPillar[] = [
     id: 'concept-first',
     number: '01',
     title: 'Concept-first teaching',
-    description:
-      'Every formula and rule is introduced through plain intuition before students move on to timed drills and exam problems.',
+    description: 'Understanding before memorisation — every topic starts from the "why".',
   },
   {
     id: 'measurable-progress',
     number: '02',
     title: 'Measurable progress',
-    description:
-      'Regular practice reviews, chapter checkpoints, and clear feedback show exactly what is mastered and what needs revisiting.',
+    description: 'Regular assessments and clear reports so you always know where your child stands.',
   },
   {
     id: 'personal-attention',
     number: '03',
     title: 'Personal attention',
-    description:
-      'With one student per class, lessons move at the learner’s natural pace—leaving space for every question without hesitation.',
+    description: 'Dedicated one-on-one mentoring tailored to each learner’s pace.',
   },
 ];
 
@@ -190,12 +166,20 @@ export const EDUCATION: EducationItem[] = [
 
 export const TIMELINE: TimelineItem[] = [
   {
+    id: 'studywalk-2027',
+    period: 'Jan 2027 onwards',
+    role: 'Studywalk',
+    organization: '1:1 Tuition',
+    description:
+      'Focused one-on-one tuition in all subjects (Nursery–8th), Mathematics (9th–12th), and Statistics (Graduation & PG).',
+  },
+  {
     id: 'freelancer',
     period: '2023–2026',
     role: 'Freelancer & Independent Consultant',
     organization: 'Data Scientist',
     description:
-      'Independent consulting applying statistical modelling, analytics, and quantitative problem solving alongside dedicated 1:1 teaching.',
+      'Independent consulting applying statistical modelling, analytics, and quantitative problem solving alongside dedicated teaching.',
   },
   {
     id: 'studywalk',
@@ -203,7 +187,7 @@ export const TIMELINE: TimelineItem[] = [
     role: 'Studywalk',
     organization: 'EdTech platform & data analytics services',
     description:
-      'For students in the USA, Australia and UK, covering all subjects at graduation and post-graduation levels.',
+      'For students in the USA, Australia and UK across all subjects at graduation and post-graduation levels, as well as providing data analytics solutions to businesses and startups.',
   },
   {
     id: 'transweb',
@@ -221,14 +205,15 @@ export const TIMELINE: TimelineItem[] = [
 ];
 
 export const DEMO_BENEFITS: string[] = [
-  'Free 30-minute trial',
-  'Personalised study plan',
-  'Weekday and weekend timings',
-  'Progress updates for parents',
+  '80% marks guarantee across every level',
+  'Free 30-minute trial session for any program',
+  'Personalised study plan after the first class',
+  'Flexible timings — weekday & weekend slots',
+  'Regular progress updates for parents',
 ];
 
 export const CONTACT_INFO = {
-  phoneDisplay: '9818818440',
+  phoneDisplay: '+91 98188 18440',
   phoneHref: 'tel:+919818818440',
   email: 'studywalk@gmail.com',
   emailHref: 'mailto:studywalk@gmail.com',

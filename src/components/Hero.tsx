@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Award, BookOpen, ShieldCheck, Star, Users } from 'lucide-react';
 import { ASSETS, HERO_HIGHLIGHTS } from '../data/studywalk';
 import { ResilientImage } from './ResilientImage';
 
@@ -6,44 +6,78 @@ interface HeroProps {
   onBookDemoClick: () => void;
 }
 
+function renderHighlightIcon(id: string) {
+  switch (id) {
+    case 'experience':
+      return <Users className="h-5 w-5 text-brand-pink-soft" strokeWidth={1.9} aria-hidden="true" />;
+    case 'rank':
+      return <Award className="h-5 w-5 text-brand-pink-soft" strokeWidth={1.9} aria-hidden="true" />;
+    case 'levels':
+      return <BookOpen className="h-5 w-5 text-brand-pink-soft" strokeWidth={1.9} aria-hidden="true" />;
+    default:
+      return <Star className="h-5 w-5 text-brand-pink-soft" strokeWidth={1.9} aria-hidden="true" />;
+  }
+}
+
 export function Hero({ onBookDemoClick }: HeroProps) {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-brand-navy text-white"
+      className="relative flex min-h-[min(92vh,760px)] items-center overflow-hidden bg-brand-navy text-white"
     >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <ResilientImage
+          src={ASSETS.heroDesk}
+          alt=""
+          fallbackTitle=""
+          fallbackTone="dark"
+          className="h-full w-full object-cover opacity-[0.16]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#14235E] via-[#14235E]/92 to-[#1B2F7A]/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#14235E]/40 via-transparent to-[#14235E]/65" />
+      </div>
+
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-[460px] w-[460px] rounded-full bg-brand-blue/25 blur-3xl"
+        className="pointer-events-none absolute -right-24 -top-24 h-[520px] w-[520px] rounded-full bg-brand-blue/30 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-12 h-[320px] w-[320px] rounded-full bg-brand-pink/15 blur-3xl"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-white/10"
       />
 
-      <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 lg:pb-20 lg:pt-16">
-        <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="relative mx-auto w-full max-w-6xl px-5 pb-16 pt-28 sm:px-8 lg:pb-24 lg:pt-32">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col justify-center lg:col-span-7">
-            <div className="mb-6 inline-flex w-fit items-center gap-2.5 rounded-md border border-white/15 bg-white/5 px-3.5 py-1.5 text-[13px] font-medium text-brand-yellow">
-              Trusted tuition &amp; data analytics since 2017
+            <div className="mb-7 inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/[0.06] px-4 py-1.5 text-[13px] font-medium text-white/95 backdrop-blur-sm">
+              <Star className="h-3.5 w-3.5 text-brand-pink-soft" strokeWidth={2} aria-hidden="true" />
+              <span>Trusted tuition &amp; data analytics since 2017</span>
             </div>
 
-            <h1 className="max-w-2xl text-balance font-display text-[clamp(2.15rem,4.4vw,3.55rem)] font-extrabold leading-[1.1] tracking-[-0.025em] text-white">
-              Strong foundations in{' '}
-              <span className="text-brand-yellow">Maths &amp; Statistics</span>{' '}
+            <h1 className="max-w-2xl font-display text-[clamp(2.3rem,4.8vw,3.85rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
+              Strong foundations in
+              <br />
+              <span className="text-brand-pink-soft">Maths &amp; Statistics</span>
+              <br />
               for every stage of learning
             </h1>
 
-            <p className="mt-6 max-w-xl text-[17px] leading-[1.65] text-slate-200 sm:text-[18px]">
-              1:1 tuition in all subjects for Nursery to 8th, Maths for 9th to
-              12th, and Statistics for graduation and post graduation.
+            <p className="mt-6 max-w-xl text-[16.5px] leading-[1.7] text-slate-200 sm:text-[17.5px]">
+              From a child&apos;s first numbers to postgraduate statistics —
+              Studywalk offers personalised 1:1 tuition in all subjects for
+              classes Nursery–8th, Mathematics for classes 9th–12th, and
+              Statistics for graduation and post-graduation students.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-9 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={onBookDemoClick}
-                className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-brand-orange px-6 text-[15px] font-bold text-brand-navy transition-colors duration-150 hover:bg-brand-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow"
+                className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand-pink px-7 text-[15px] font-bold text-white shadow-[0_8px_24px_rgba(230,30,110,0.34)] transition-all duration-150 hover:scale-[1.02] hover:bg-brand-pink-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink-soft"
               >
                 Book a Free Demo Class
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -51,48 +85,38 @@ export function Hero({ onBookDemoClick }: HeroProps) {
 
               <a
                 href="#programs"
-                className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-lg border border-white/30 px-6 text-[15px] font-semibold text-white transition-colors duration-150 hover:border-brand-yellow hover:text-brand-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-yellow"
+                className="inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full border border-white/30 bg-white/[0.05] px-7 text-[15px] font-semibold text-white transition-all duration-150 hover:border-brand-pink-soft hover:bg-white/[0.1] hover:text-brand-pink-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-pink-soft"
               >
                 Explore Programs
               </a>
             </div>
+
+            <p className="mt-6 inline-flex items-center gap-2 text-[14.5px] font-semibold text-brand-pink-soft">
+              <ShieldCheck className="h-4 w-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+              <span>80% marks guarantee at every level</span>
+            </p>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative h-full min-h-[260px] overflow-hidden rounded-2xl border border-white/15 bg-brand-navy-soft sm:min-h-[320px] lg:min-h-full">
-              <ResilientImage
-                src={ASSETS.heroDesk}
-                alt="Studywalk mathematics and statistics notebook open on a walnut desk with geometry diagrams and normal distribution graph"
-                fallbackTitle="Studywalk 1:1 Maths & Statistics"
-                fallbackTone="dark"
-                className="h-full w-full object-cover"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-navy/65 via-brand-navy/10 to-transparent"
-              />
-              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 border-t border-white/20 pt-3.5 text-[13px] text-white/95">
-                <span className="font-medium">Ashok Vihar, Delhi · Live Online</span>
-                <span className="tabular-nums text-brand-yellow">Since 2017</span>
-              </div>
+            <div className="grid grid-cols-2 gap-4">
+              {HERO_HIGHLIGHTS.map((item) => (
+                <div
+                  key={item.id}
+                  className="group rounded-2xl border border-white/15 bg-white/[0.07] p-5 backdrop-blur-sm transition-all duration-200 hover:border-brand-pink-soft/45 hover:bg-white/[0.11] sm:p-6"
+                >
+                  <div className="mb-4 inline-flex transition-transform duration-200 group-hover:scale-110">
+                    {renderHighlightIcon(item.id)}
+                  </div>
+                  <div className="font-display text-[24px] font-extrabold leading-tight tracking-tight text-white tabular-nums sm:text-[28px]">
+                    {item.value}
+                  </div>
+                  <p className="mt-1.5 text-[13.5px] leading-snug text-slate-200">
+                    {item.label}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
-        </div>
-
-        <div className="mt-12 grid grid-cols-2 gap-4 lg:mt-14 lg:grid-cols-4 lg:gap-5">
-          {HERO_HIGHLIGHTS.map((item) => (
-            <div
-              key={item.id}
-              className="rounded-xl border border-white/12 bg-white/[0.06] px-5 py-5 transition-colors duration-150 hover:bg-white/[0.09]"
-            >
-              <div className="font-display text-[26px] font-extrabold leading-tight tracking-tight text-brand-yellow tabular-nums sm:text-[30px]">
-                {item.value}
-              </div>
-              <p className="mt-1.5 text-[14px] leading-snug text-slate-200">
-                {item.label}
-              </p>
-            </div>
-          ))}
         </div>
       </div>
     </section>

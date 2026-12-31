@@ -2,12 +2,14 @@
 
 @theme {
   --color-brand-blue: #0119ff;
-  --color-brand-navy: #07104a;
-  --color-brand-navy-soft: #0e1a66;
-  --color-brand-orange: #f59e0b;
-  --color-brand-orange-hover: #d98806;
-  --color-brand-yellow: #ffc83d;
+  --color-brand-navy: #14235e;
+  --color-brand-navy-soft: #1b2f7a;
+  --color-brand-pink: #e61e6e;
+  --color-brand-pink-hover: #c9165e;
+  --color-brand-pink-soft: #ff8bc0;
+  --color-brand-pink-tint: #fdeaf2;
   --color-brand-pale: #f6f8ff;
+  --color-star-gold: #f59e0b;
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
 }
@@ -17,7 +19,7 @@
     scroll-behavior: smooth;
     scroll-padding-top: 84px;
     font-family: var(--font-sans);
-    color: #07104a;
+    color: #14235e;
     background-color: #ffffff;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

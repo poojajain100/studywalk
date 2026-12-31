@@ -33,7 +33,7 @@ export function ResilientImage({
       >
         <BookOpen
           className={`h-8 w-8 ${
-            fallbackTone === 'dark' ? 'text-brand-yellow' : 'text-brand-blue'
+            fallbackTone === 'dark' ? 'text-brand-pink-soft' : 'text-brand-blue'
           }`}
           strokeWidth={1.6}
         />

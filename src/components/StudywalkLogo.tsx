@@ -36,7 +36,7 @@ export function StudywalkLogo({
             compact ? 'text-[19px]' : 'text-[21px]'
           } ${wordmarkColor}`}
         >
-          Study<span className={isDark ? 'text-brand-yellow' : 'text-brand-blue'}>walk</span>
+          Study<span className={isDark ? 'text-brand-pink-soft' : 'text-brand-blue'}>walk</span>
         </span>
         {showTagline && (
           <span

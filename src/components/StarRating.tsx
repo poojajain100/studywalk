@@ -47,7 +47,7 @@ export function StarRating({
               >
                 <svg
                   viewBox="0 0 24 24"
-                  className="block text-brand-orange"
+                  className="block text-star-gold"
                   style={{ width: size, height: size }}
                   fill="currentColor"
                   aria-hidden="true"
