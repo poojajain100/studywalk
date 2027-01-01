@@ -1,5 +1,4 @@
-export type ProgramId = 'nursery-8' | 'class-9-12' | 'grad-pg';
-export type DeliveryModeId = 'face-to-face' | 'online';
+export type ProgramId = 'statistics-grad-pg' | 'data-science' | 'ai-ml';
 
 export interface HeroHighlight {
   id: string;
@@ -7,21 +6,22 @@ export interface HeroHighlight {
   label: string;
 }
 
+export interface RoadmapPhase {
+  phase: string;
+  duration: string;
+  title: string;
+  topics: string;
+}
+
 export interface ProgramItem {
   id: ProgramId;
   stage: string;
   subject: string;
+  duration: string;
+  sessions: string;
   summary: string;
   points: string[];
-  selectLabel: string;
-}
-
-export interface DeliveryModeItem {
-  id: DeliveryModeId;
-  title: string;
-  subtitle: string;
-  description: string;
-  detail: string;
+  roadmap: RoadmapPhase[];
   selectLabel: string;
 }
 
@@ -69,59 +69,155 @@ export const HERO_HIGHLIGHTS: HeroHighlight[] = [
     label: 'Graduation, DU',
   },
   {
-    id: 'levels',
-    value: 'Nursery–PG',
-    label: 'Levels covered',
+    id: 'duration',
+    value: '12 weeks',
+    label: 'Structured 1:1 roadmap',
   },
   {
-    id: 'attention',
-    value: '1:1 care',
-    label: 'One student at a time',
+    id: 'global',
+    value: 'Global 1:1',
+    label: 'Live online worldwide',
   },
 ];
 
 export const PROGRAMS: ProgramItem[] = [
   {
-    id: 'nursery-8',
-    stage: 'NURSERY – 8TH',
-    subject: 'All Subjects',
-    summary:
-      'A calm, steady base across school subjects with joyful curiosity and daily study habits.',
-    points: [
-      'English, Hindi, Maths, Science & EVS',
-      'Playful, activity-based early learning',
-      'Homework support & regular practice',
-      'Strong reading, writing & number skills',
-    ],
-    selectLabel: 'Enquire about this program',
-  },
-  {
-    id: 'class-9-12',
-    stage: '9TH – 12TH',
-    subject: 'Mathematics',
-    summary:
-      'Structured problem solving designed to build lasting exam confidence without guesswork.',
-    points: [
-      'Complete CBSE / ICSE / State board syllabus',
-      'Concept clarity before rote methods',
-      'Board-exam pattern practice & mock tests',
-      'Doubt-clearing after every session',
-    ],
-    selectLabel: 'Enquire about this program',
-  },
-  {
-    id: 'grad-pg',
+    id: 'statistics-grad-pg',
     stage: 'GRADUATION – POST GRADUATION',
     subject: 'Statistics',
+    duration: '12 weeks',
+    sessions: '24 live 1:1 sessions',
     summary:
-      'Rigorous university-level coaching linking mathematical theory to real statistical reasoning.',
+      'Rigorous university-level coaching linking mathematical theory to real statistical reasoning across global syllabi.',
     points: [
-      'Probability, inference & regression',
-      'Design of experiments & sampling',
-      'University exam & semester preparation',
-      'Taught by a DU Statistics postgraduate',
+      'Probability, inference & hypothesis testing',
+      'Linear regression, ANOVA & modelling',
+      'Design of experiments & sampling theory',
+      'Exam, assignment & thesis preparation',
     ],
-    selectLabel: 'Enquire about this program',
+    roadmap: [
+      {
+        phase: 'Phase 01',
+        duration: 'Weeks 1–3',
+        title: 'Probability & Distributions',
+        topics:
+          'Foundations of probability, random variables, expectations, and key discrete & continuous distributions.',
+      },
+      {
+        phase: 'Phase 02',
+        duration: 'Weeks 4–6',
+        title: 'Statistical Inference',
+        topics:
+          'Point & interval estimation, maximum likelihood, hypothesis testing, p-values, and power analysis.',
+      },
+      {
+        phase: 'Phase 03',
+        duration: 'Weeks 7–9',
+        title: 'Regression & ANOVA',
+        topics:
+          'Simple & multiple linear regression, diagnostics, model selection, and analysis of variance.',
+      },
+      {
+        phase: 'Phase 04',
+        duration: 'Weeks 10–12',
+        title: 'Sampling, DOE & Exam Prep',
+        topics:
+          'Survey sampling, design of experiments, past paper drills, and guided project/thesis review.',
+      },
+    ],
+    selectLabel: 'Enquire about Statistics',
+  },
+  {
+    id: 'data-science',
+    stage: 'GLOBAL ONLINE · 1:1',
+    subject: 'Data Science',
+    duration: '12 weeks',
+    sessions: '24 live 1:1 sessions',
+    summary:
+      'Hands-on data science mentoring built around Python, SQL, statistical thinking, and practical business case studies.',
+    points: [
+      'Python, Pandas & SQL for data analysis',
+      'Exploratory analysis & data visualization',
+      'Feature engineering & applied ML models',
+      'End-to-end portfolio project mentoring',
+    ],
+    roadmap: [
+      {
+        phase: 'Phase 01',
+        duration: 'Weeks 1–3',
+        title: 'Python, SQL & Data Wrangling',
+        topics:
+          'Core Python workflows, Pandas dataframes, SQL querying, cleaning messy datasets, and reproducible notebooks.',
+      },
+      {
+        phase: 'Phase 02',
+        duration: 'Weeks 4–6',
+        title: 'EDA & Statistical Thinking',
+        topics:
+          'Visual storytelling, distributions, correlation vs. causation, A/B testing intuition, and business metrics.',
+      },
+      {
+        phase: 'Phase 03',
+        duration: 'Weeks 7–9',
+        title: 'Applied Machine Learning',
+        topics:
+          'Regression, classification, decision trees, clustering, cross-validation, and feature engineering.',
+      },
+      {
+        phase: 'Phase 04',
+        duration: 'Weeks 10–12',
+        title: 'Evaluation & Portfolio Project',
+        topics:
+          'Model diagnostics, communicating findings to stakeholders, and completing a polished portfolio capstone.',
+      },
+    ],
+    selectLabel: 'Enquire about Data Science',
+  },
+  {
+    id: 'ai-ml',
+    stage: 'GLOBAL ONLINE · 1:1',
+    subject: 'Artificial Intelligence',
+    duration: '12 weeks',
+    sessions: '24 live 1:1 sessions',
+    summary:
+      'Clear, practical 1:1 instruction for students and professionals building real fluency in modern AI, NLP, and LLM workflows.',
+    points: [
+      'Core AI & neural network foundations',
+      'Embeddings, NLP & transformer intuition',
+      'LLMs, prompting & RAG workflows',
+      'Practical AI capstone & evaluation',
+    ],
+    roadmap: [
+      {
+        phase: 'Phase 01',
+        duration: 'Weeks 1–3',
+        title: 'AI & Math Foundations',
+        topics:
+          'How modern AI systems learn, linear algebra & probability intuition, optimization, and problem framing.',
+      },
+      {
+        phase: 'Phase 02',
+        duration: 'Weeks 4–6',
+        title: 'Deep Learning & NLP Basics',
+        topics:
+          'Neural networks, backpropagation concepts, text representations, embeddings, and transformer architecture.',
+      },
+      {
+        phase: 'Phase 03',
+        duration: 'Weeks 7–9',
+        title: 'LLMs & Applied AI Workflows',
+        topics:
+          'Structured prompting, retrieval-augmented generation (RAG), tool use, and real-world workflow design.',
+      },
+      {
+        phase: 'Phase 04',
+        duration: 'Weeks 10–12',
+        title: 'Evaluation, Ethics & Capstone',
+        topics:
+          'Hallucination checks, bias & responsible AI practices, benchmarking, and a live capstone demonstration.',
+      },
+    ],
+    selectLabel: 'Enquire about AI',
   },
 ];
 
@@ -130,19 +226,22 @@ export const ABOUT_PILLARS: AboutPillar[] = [
     id: 'concept-first',
     number: '01',
     title: 'Concept-first teaching',
-    description: 'Understanding before memorisation — every topic starts from the "why".',
+    description:
+      'Understanding before memorisation — every algorithm, proof, and model starts from the "why".',
   },
   {
     id: 'measurable-progress',
     number: '02',
     title: 'Measurable progress',
-    description: 'Regular assessments and clear reports so you always know where your child stands.',
+    description:
+      'Weekly milestones, practical assignments, and clear reviews so you always see steady growth.',
   },
   {
     id: 'personal-attention',
     number: '03',
     title: 'Personal attention',
-    description: 'Dedicated one-on-one mentoring tailored to each learner’s pace.',
+    description:
+      'Live global one-on-one mentoring tailored to your timezone, syllabus, and career goals.',
   },
 ];
 
@@ -169,9 +268,9 @@ export const TIMELINE: TimelineItem[] = [
     id: 'studywalk-2027',
     period: 'Jan 2027 onwards',
     role: 'Studywalk',
-    organization: '1:1 Tuition',
+    organization: 'Global Online 1:1 Teaching',
     description:
-      'Focused one-on-one tuition in all subjects (Nursery–8th), Mathematics (9th–12th), and Statistics (Graduation & PG).',
+      'Live one-on-one courses in Statistics (Graduation & Post Graduation), Data Science, and Artificial Intelligence for learners worldwide.',
   },
   {
     id: 'freelancer',
@@ -205,11 +304,11 @@ export const TIMELINE: TimelineItem[] = [
 ];
 
 export const DEMO_BENEFITS: string[] = [
-  '80% marks guarantee across every level',
-  'Free 30-minute trial session for any program',
-  'Personalised study plan after the first class',
-  'Flexible timings — weekday & weekend slots',
-  'Regular progress updates for parents',
+  '80% score guarantee with guided exam & project prep',
+  'Free 30-minute trial session for any course',
+  'Clear 12-week roadmap with 24 live 1:1 sessions',
+  'Flexible global online timings across time zones',
+  'Personalised study plan & milestone feedback',
 ];
 
 export const CONTACT_INFO = {
@@ -218,7 +317,7 @@ export const CONTACT_INFO = {
   email: 'studywalk@gmail.com',
   emailHref: 'mailto:studywalk@gmail.com',
   website: 'studywalk.com',
-  location: 'Ashok Vihar, Delhi',
+  location: 'Global Online · Based in India',
   crunchbaseUrl: 'https://www.crunchbase.com/person/pooja-jain-studywalk',
 } as const;
 
@@ -290,7 +389,7 @@ export const REVIEW_LINKS: ReviewLinkItem[] = [
   {
     id: 'justdial',
     name: 'Justdial',
-    description: 'Delhi listing & ratings',
+    description: 'Listing & ratings',
     href: 'https://www.justdial.com/Delhi/Studywalk-Near-Axis-Bank-Greater-Kailash-2/011PXX11-XX11-181012030210-P8A4_BZDET?trkid=&term=&ncatid=11220808&area=&search=Showing%20Results%20for%20%22Studywalk%20Near%20Axis%20Bank%20Greater%20Kailash%202%22%20in%20Delhi&mncatname=Studywalk%20Near%20Axis%20Bank%20Greater%20Kailash%202&ftterm=Studywalk%20Near%20Axis%20Bank%20Greater%20Kailash%202&csell=&oncatid=11220808&abd_btn=&abd_heading=&isFreetxt=1&bd=2&cat_b2b_flag=&searchfrom=lst&thumbnail=',
     rating: 4.4,
     reviewCount: '20 reviews',

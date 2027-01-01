@@ -40,7 +40,7 @@ export function Tutor() {
                 </p>
                 <p className="mt-2.5 flex items-center gap-1.5 text-[13.5px] text-slate-300">
                   <MapPin className="h-4 w-4 shrink-0 text-brand-pink-soft" aria-hidden="true" />
-                  <span>Delhi, India</span>
+                  <span>Global Online · Based in India</span>
                 </p>
                 <a
                   href={CONTACT_INFO.crunchbaseUrl}
@@ -64,9 +64,10 @@ export function Tutor() {
             </h2>
             <p className="mt-4 max-w-2xl text-[15.5px] leading-[1.7] text-slate-200">
               Pooja Jain brings over a decade of teaching and industry
-              experience in maths, statistics and data science to every session.
-              She teaches across school, undergraduate, and postgraduate levels
-              — showing students how these concepts matter beyond exams.
+              experience in statistics, data science, and AI to every session.
+              She mentors undergraduate, postgraduate, and working learners
+              worldwide — connecting mathematical rigour with real-world
+              projects.
             </p>
 
             <div className="mt-10 grid items-start gap-8 md:grid-cols-2 lg:gap-10">

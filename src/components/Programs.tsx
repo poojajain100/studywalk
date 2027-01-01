@@ -1,11 +1,13 @@
+import { useState } from 'react';
 import {
   ArrowRight,
-  Baby,
   BarChart3,
   BookOpen,
+  BrainCircuit,
+  CalendarClock,
   CheckCircle2,
+  Database,
   ShieldCheck,
-  Sigma,
 } from 'lucide-react';
 import { PROGRAMS, type ProgramId } from '../data/studywalk';
 
@@ -15,10 +17,10 @@ interface ProgramsProps {
 }
 
 function renderProgramBanner(id: ProgramId) {
-  if (id === 'nursery-8') {
+  if (id === 'statistics-grad-pg') {
     return (
       <div className="flex h-11 w-full items-center justify-center rounded-full bg-[#E6EEFF] text-brand-blue transition-colors duration-200 group-hover:bg-[#DCE7FF]">
-        <Baby
+        <BarChart3
           className="h-5 w-5 transition-transform duration-250 ease-out group-hover:scale-125"
           strokeWidth={2}
           aria-hidden="true"
@@ -26,12 +28,12 @@ function renderProgramBanner(id: ProgramId) {
       </div>
     );
   }
-  if (id === 'class-9-12') {
+  if (id === 'data-science') {
     return (
       <div className="flex h-11 w-full items-center justify-center rounded-full bg-brand-pink-tint text-brand-pink transition-colors duration-200 group-hover:bg-[#FAD6E5]">
-        <Sigma
+        <Database
           className="h-5 w-5 transition-transform duration-250 ease-out group-hover:scale-125"
-          strokeWidth={2.2}
+          strokeWidth={2}
           aria-hidden="true"
         />
       </div>
@@ -39,7 +41,7 @@ function renderProgramBanner(id: ProgramId) {
   }
   return (
     <div className="flex h-11 w-full items-center justify-center rounded-full bg-[#E6EEFF] text-brand-blue transition-colors duration-200 group-hover:bg-[#DCE7FF]">
-      <BarChart3
+      <BrainCircuit
         className="h-5 w-5 transition-transform duration-250 ease-out group-hover:scale-125"
         strokeWidth={2}
         aria-hidden="true"
@@ -49,6 +51,12 @@ function renderProgramBanner(id: ProgramId) {
 }
 
 export function Programs({ onSelectProgram, onBookDemoClick }: ProgramsProps) {
+  const [activeRoadmapId, setActiveRoadmapId] =
+    useState<ProgramId>('statistics-grad-pg');
+
+  const activeProgram =
+    PROGRAMS.find((item) => item.id === activeRoadmapId) ?? PROGRAMS[0];
+
   return (
     <section
       id="programs"
@@ -57,11 +65,11 @@ export function Programs({ onSelectProgram, onBookDemoClick }: ProgramsProps) {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-balance font-display text-[clamp(1.95rem,3.3vw,2.65rem)] font-extrabold leading-[1.15] tracking-[-0.025em] text-brand-navy">
-            The right class for every learner
+            Global 1:1 online courses
           </h2>
           <p className="mt-3 text-[16px] leading-relaxed text-slate-600">
-            Structured courses designed for each stage — from early foundations
-            to advanced university-level statistics.
+            Three focused tracks designed for learners worldwide — 12 weeks of
+            live one-on-one coaching with a clear step-by-step roadmap.
           </p>
         </div>
 
@@ -82,12 +90,27 @@ export function Programs({ onSelectProgram, onBookDemoClick }: ProgramsProps) {
                   {program.subject}
                 </h3>
 
-                <div className="mt-3 flex items-center gap-2 text-[13.5px] font-bold text-brand-pink">
-                  <ShieldCheck className="h-4 w-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-                  <span>80% marks guarantee</span>
+                <div className="mt-4 flex items-center justify-between gap-3 border-y border-brand-navy/8 py-3 text-[13.5px] tabular-nums">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-brand-navy">
+                    <CalendarClock
+                      className="h-4 w-4 text-brand-blue"
+                      aria-hidden="true"
+                    />
+                    {program.duration}
+                  </span>
+                  <span className="text-slate-600">{program.sessions}</span>
                 </div>
 
-                <ul className="mt-5 space-y-3.5">
+                <div className="mt-3.5 flex items-center gap-2 text-[13.5px] font-bold text-brand-pink">
+                  <ShieldCheck
+                    className="h-4 w-4 shrink-0"
+                    strokeWidth={2.2}
+                    aria-hidden="true"
+                  />
+                  <span>80% score guarantee</span>
+                </div>
+
+                <ul className="mt-5 space-y-3">
                   {program.points.map((point) => (
                     <li
                       key={point}
@@ -104,19 +127,104 @@ export function Programs({ onSelectProgram, onBookDemoClick }: ProgramsProps) {
                 </ul>
               </div>
 
-              <button
-                type="button"
-                onClick={() => onSelectProgram(program.id)}
-                className="mt-8 inline-flex cursor-pointer items-center gap-1.5 self-start text-[14px] font-bold text-brand-blue transition-colors hover:text-brand-pink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
-              >
-                {program.selectLabel}
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </button>
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-brand-navy/8 pt-5">
+                <button
+                  type="button"
+                  onClick={() => onSelectProgram(program.id)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 text-[14px] font-bold text-brand-blue transition-colors hover:text-brand-pink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
+                >
+                  {program.selectLabel}
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </button>
+                <a
+                  href="#roadmap"
+                  onClick={() => setActiveRoadmapId(program.id)}
+                  className="text-[13px] font-semibold text-slate-500 underline-offset-4 transition-colors hover:text-brand-navy hover:underline"
+                >
+                  View roadmap
+                </a>
+              </div>
             </article>
           ))}
+        </div>
+
+        <div
+          id="roadmap"
+          className="mt-14 scroll-mt-24 rounded-3xl border border-brand-navy/10 bg-white p-6 shadow-[0_10px_30px_rgba(20,35,94,0.05)] sm:p-8 lg:p-10"
+        >
+          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+            <div>
+              <p className="text-[12.5px] font-bold uppercase tracking-[0.08em] text-brand-pink">
+                Course roadmap
+              </p>
+              <h3 className="mt-2 font-display text-[clamp(1.5rem,2.4vw,2rem)] font-extrabold leading-tight text-brand-navy">
+                {activeProgram.subject} — {activeProgram.duration} plan
+              </h3>
+              <p className="mt-1.5 text-[14.5px] text-slate-600 tabular-nums">
+                {activeProgram.sessions} · flexible global time zones
+              </p>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Choose a course roadmap"
+              className="inline-flex flex-wrap gap-1.5 rounded-xl bg-brand-pale p-1.5"
+            >
+              {PROGRAMS.map((program) => {
+                const isActive = program.id === activeRoadmapId;
+                return (
+                  <button
+                    key={program.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveRoadmapId(program.id)}
+                    className={`cursor-pointer whitespace-nowrap rounded-lg px-4 py-2 text-[13.5px] font-semibold transition-all duration-150 focus-visible:outline-2 focus-visible:outline-brand-blue ${
+                      isActive
+                        ? 'bg-brand-navy text-white shadow-sm'
+                        : 'text-brand-navy/75 hover:text-brand-navy'
+                    }`}
+                  >
+                    {program.subject === 'Artificial Intelligence'
+                      ? 'AI'
+                      : program.subject}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {activeProgram.roadmap.map((step, index) => (
+              <div
+                key={step.phase}
+                className="flex flex-col rounded-2xl border border-brand-navy/10 bg-brand-pale/70 p-5 transition-all duration-200 hover:border-brand-blue/35 hover:bg-white"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-display text-[12px] font-bold uppercase tracking-[0.06em] text-brand-pink">
+                    {step.phase}
+                  </span>
+                  <span className="text-[12.5px] font-semibold text-brand-blue tabular-nums">
+                    {step.duration}
+                  </span>
+                </div>
+                <div className="mt-3 flex items-center gap-2">
+                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-navy text-[12px] font-bold text-white tabular-nums">
+                    {index + 1}
+                  </span>
+                  <h4 className="font-display text-[16px] font-bold leading-snug text-brand-navy">
+                    {step.title}
+                  </h4>
+                </div>
+                <p className="mt-3 text-[13.5px] leading-relaxed text-slate-600">
+                  {step.topics}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-2xl bg-brand-navy px-7 py-7 text-white shadow-[0_14px_36px_rgba(20,35,94,0.16)] sm:flex-row sm:items-center sm:px-9 sm:py-8">
@@ -126,11 +234,11 @@ export function Programs({ onSelectProgram, onBookDemoClick }: ProgramsProps) {
             </div>
             <div>
               <h3 className="font-display text-[21px] font-bold leading-snug text-white sm:text-[23px]">
-                Not sure which program fits?
+                Not sure which track fits your goals?
               </h3>
               <p className="mt-1 text-[14.5px] text-slate-200">
-                Book a free demo class and we&apos;ll recommend the right
-                starting point.
+                Book a free 30-minute demo and we&apos;ll tailor a roadmap for
+                your syllabus or career path.
               </p>
             </div>
           </div>

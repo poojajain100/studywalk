@@ -1,8 +1,10 @@
 import { useState, type FormEvent, type RefObject } from 'react';
 import {
+  AlertCircle,
   CalendarCheck,
   CheckCircle2,
   ExternalLink,
+  Loader2,
   Mail,
   Phone,
   RotateCcw,
@@ -47,6 +49,7 @@ interface DemoRequest {
   program: ProgramId;
   message: string;
   submittedAt: string;
+  emailed: boolean;
 }
 
 interface ContactProps {
@@ -58,9 +61,9 @@ interface ContactProps {
 const STORAGE_KEY = 'studywalk_last_demo_request';
 
 const PROGRAM_LABELS: Record<ProgramId, string> = {
-  'nursery-8': 'NURSERY – 8TH · All Subjects',
-  'class-9-12': '9TH – 12TH · Mathematics',
-  'grad-pg': 'GRADUATION – POST GRADUATION · Statistics',
+  'statistics-grad-pg': 'Statistics (Graduation & Post Graduation) · 12 weeks',
+  'data-science': 'Data Science (Online 1:1) · 12 weeks',
+  'ai-ml': 'Artificial Intelligence (Online 1:1) · 12 weeks',
 };
 
 function loadSavedRequest(): DemoRequest | null {
@@ -68,20 +71,41 @@ function loadSavedRequest(): DemoRequest | null {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<DemoRequest>;
-    if (parsed.name && parsed.phone && parsed.program) {
+    if (
+      parsed.name &&
+      parsed.phone &&
+      parsed.email &&
+      parsed.program &&
+      parsed.program in PROGRAM_LABELS
+    ) {
       return {
         name: parsed.name,
         phone: parsed.phone,
-        email: parsed.email ?? '',
+        email: parsed.email,
         program: parsed.program,
         message: parsed.message ?? '',
         submittedAt: parsed.submittedAt ?? '',
+        emailed: Boolean(parsed.emailed),
       };
     }
     return null;
   } catch {
     return null;
   }
+}
+
+function buildMailtoHref(record: DemoRequest): string {
+  const subject = `Studywalk Enquiry: ${PROGRAM_LABELS[record.program]} — ${record.name}`;
+  const body = [
+    'Hi Studywalk,',
+    '',
+    `Name: ${record.name}`,
+    `Phone: ${record.phone}`,
+    `Email: ${record.email}`,
+    `Course: ${PROGRAM_LABELS[record.program]}`,
+    `Message: ${record.message || '—'}`,
+  ].join('\n');
+  return `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export function Contact({
@@ -93,7 +117,10 @@ export function Contact({
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedRequest, setSubmittedRequest] = useState<DemoRequest | null>(
     () => loadSavedRequest(),
   );
@@ -101,58 +128,100 @@ export function Contact({
   const validate = () => {
     const nextErrors: Record<string, string> = {};
     if (name.trim().length < 2) {
-      nextErrors.name = 'Please enter the parent or student name.';
+      nextErrors.name = 'Please enter your name.';
     }
     const digitsOnly = phone.replace(/\D/g, '');
     if (digitsOnly.length < 8) {
       nextErrors.phone = 'Please enter a valid contact number.';
     }
-    if (email.trim().length > 0) {
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailPattern.test(email.trim())) {
-        nextErrors.email = 'Please enter a valid email address.';
-      }
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email.trim())) {
+      nextErrors.email =
+        'Please enter a valid email address so we can send your confirmation.';
     }
     if (!selectedProgram) {
-      nextErrors.program = 'Please select a program or class.';
+      nextErrors.program = 'Please select a course.';
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setSubmitError('');
     if (!validate() || !selectedProgram) return;
 
-    const record: DemoRequest = {
-      name: name.trim(),
-      phone: phone.trim(),
-      email: email.trim(),
-      program: selectedProgram,
-      message: message.trim(),
-      submittedAt: new Date().toLocaleDateString('en-IN', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-      }),
-    };
-
+    setIsSubmitting(true);
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
-    } catch {
-      // Ignore storage errors in restricted browsing contexts.
-    }
+      const response = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          phone: phone.trim(),
+          email: email.trim(),
+          program: selectedProgram,
+          message: message.trim(),
+          website,
+        }),
+      });
 
-    setSubmittedRequest(record);
-    setName('');
-    setPhone('');
-    setEmail('');
-    setMessage('');
-    setErrors({});
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        emailed?: boolean;
+        error?: string;
+        submittedAt?: string;
+      };
+
+      if (!response.ok || !data.ok) {
+        setSubmitError(
+          data.error ||
+            'Could not send your enquiry right now. Please try emailing studywalk@gmail.com directly.',
+        );
+        return;
+      }
+
+      const record: DemoRequest = {
+        name: name.trim(),
+        phone: phone.trim(),
+        email: email.trim(),
+        program: selectedProgram,
+        message: message.trim(),
+        submittedAt:
+          data.submittedAt ||
+          new Date().toLocaleDateString('en-IN', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+          }),
+        emailed: Boolean(data.emailed),
+      };
+
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
+      } catch {
+        // Ignore storage errors in restricted browsing contexts.
+      }
+
+      setSubmittedRequest(record);
+      setName('');
+      setPhone('');
+      setEmail('');
+      setMessage('');
+      setWebsite('');
+      setErrors({});
+    } catch {
+      setSubmitError(
+        'Network error while sending your enquiry. Please check your connection or email studywalk@gmail.com directly.',
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setSubmittedRequest(null);
+    setSubmitError('');
     try {
       window.localStorage.removeItem(STORAGE_KEY);
     } catch {
@@ -172,12 +241,18 @@ export function Contact({
               Get in touch
             </p>
             <h2 className="mt-2.5 text-balance font-display text-[clamp(1.95rem,3.2vw,2.65rem)] font-extrabold leading-[1.12] tracking-[-0.025em] text-brand-navy">
-              Book a free demo class
+              Enquire &amp; book a free demo class
             </h2>
             <p className="mt-4 max-w-lg text-[16px] leading-[1.65] text-slate-600">
-              Tell us a little about the student and what they need help with.
-              We&apos;ll get back to you to schedule a free trial session — no
-              commitment needed.
+              Send your enquiry directly to{' '}
+              <a
+                href={CONTACT_INFO.emailHref}
+                className="font-semibold text-brand-blue underline-offset-4 hover:underline"
+              >
+                {CONTACT_INFO.email}
+              </a>
+              . We&apos;ll also send a confirmation email to your inbox and
+              follow up to schedule your free trial session.
             </p>
 
             <ul className="mt-8 space-y-3.5">
@@ -238,7 +313,7 @@ export function Contact({
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-3xl border border-brand-navy/10 bg-white p-6 shadow-[0_14px_40px_rgba(7,16,74,0.06)] sm:p-8">
+            <div className="rounded-3xl border border-brand-navy/10 bg-white p-6 shadow-[0_14px_40px_rgba(20,35,94,0.06)] sm:p-8">
               {submittedRequest ? (
                 <div className="py-4">
                   <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-brand-pale text-brand-blue">
@@ -252,12 +327,35 @@ export function Contact({
                     <span className="font-semibold text-brand-navy">
                       {submittedRequest.name}
                     </span>
-                    . Your free 30-minute demo class details have been saved.
+                    .{' '}
+                    {submittedRequest.emailed ? (
+                      <>
+                        Your enquiry has been sent to{' '}
+                        <span className="font-semibold text-brand-navy">
+                          {CONTACT_INFO.email}
+                        </span>{' '}
+                        and a confirmation email has been sent to{' '}
+                        <span className="font-semibold text-brand-navy">
+                          {submittedRequest.email}
+                        </span>
+                        .
+                      </>
+                    ) : (
+                      <>
+                        Your details are saved below. Automated email delivery
+                        isn&apos;t connected on the server yet—click below to
+                        send this enquiry directly to{' '}
+                        <span className="font-semibold text-brand-navy">
+                          {CONTACT_INFO.email}
+                        </span>
+                        .
+                      </>
+                    )}
                   </p>
 
                   <dl className="mt-6 divide-y divide-brand-navy/8 rounded-xl border border-brand-navy/10 bg-brand-pale px-5 py-1 text-[14.5px]">
                     <div className="flex flex-wrap justify-between gap-2 py-3">
-                      <dt className="text-slate-600">Program</dt>
+                      <dt className="text-slate-600">Course</dt>
                       <dd className="font-semibold text-brand-navy">
                         {PROGRAM_LABELS[submittedRequest.program]}
                       </dd>
@@ -268,14 +366,12 @@ export function Contact({
                         {submittedRequest.phone}
                       </dd>
                     </div>
-                    {submittedRequest.email && (
-                      <div className="flex flex-wrap justify-between gap-2 py-3">
-                        <dt className="text-slate-600">Email</dt>
-                        <dd className="font-semibold text-brand-navy">
-                          {submittedRequest.email}
-                        </dd>
-                      </div>
-                    )}
+                    <div className="flex flex-wrap justify-between gap-2 py-3">
+                      <dt className="text-slate-600">Email</dt>
+                      <dd className="font-semibold text-brand-navy">
+                        {submittedRequest.email}
+                      </dd>
+                    </div>
                     {submittedRequest.message && (
                       <div className="py-3">
                         <dt className="text-slate-600">Message</dt>
@@ -294,29 +390,53 @@ export function Contact({
                     )}
                   </dl>
 
-                  <button
-                    type="button"
-                    onClick={handleReset}
-                    className="mt-7 inline-flex cursor-pointer items-center gap-2 rounded-lg border border-brand-navy/20 bg-white px-5 py-2.5 text-[14px] font-semibold text-brand-navy transition-colors hover:bg-brand-pale focus-visible:outline-2 focus-visible:outline-brand-blue"
-                  >
-                    <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                    Send another enquiry
-                  </button>
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
+                    {!submittedRequest.emailed && (
+                      <a
+                        href={buildMailtoHref(submittedRequest)}
+                        className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-brand-pink px-6 text-[14px] font-bold text-white transition-colors hover:bg-brand-pink-hover focus-visible:outline-2 focus-visible:outline-brand-blue"
+                      >
+                        <Mail className="h-4 w-4" aria-hidden="true" />
+                        Send via Email App
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleReset}
+                      className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-brand-navy/20 bg-white px-5 text-[14px] font-semibold text-brand-navy transition-colors hover:bg-brand-pale focus-visible:outline-2 focus-visible:outline-brand-blue"
+                    >
+                      <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                      Send another enquiry
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="demo-website">Website</label>
+                    <input
+                      id="demo-website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                    />
+                  </div>
+
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="demo-name"
                         className="mb-1.5 block text-[13.5px] font-semibold text-brand-navy"
                       >
-                        Name <span className="text-brand-blue">*</span>
+                        Name <span className="text-brand-pink">*</span>
                       </label>
                       <input
                         ref={nameInputRef}
                         id="demo-name"
                         type="text"
+                        required
                         value={name}
                         onChange={(e) => {
                           setName(e.target.value);
@@ -324,7 +444,7 @@ export function Contact({
                             setErrors((prev) => ({ ...prev, name: '' }));
                           }
                         }}
-                        placeholder="Parent or student name"
+                        placeholder="Full name"
                         className={`h-11 w-full rounded-xl border px-3.5 text-[14.5px] text-brand-navy placeholder:text-slate-400 focus:outline-2 focus:outline-brand-blue ${
                           errors.name
                             ? 'border-red-600 bg-red-50/40'
@@ -343,11 +463,12 @@ export function Contact({
                         htmlFor="demo-phone"
                         className="mb-1.5 block text-[13.5px] font-semibold text-brand-navy"
                       >
-                        Phone <span className="text-brand-blue">*</span>
+                        Phone <span className="text-brand-pink">*</span>
                       </label>
                       <input
                         id="demo-phone"
                         type="tel"
+                        required
                         value={phone}
                         onChange={(e) => {
                           setPhone(e.target.value);
@@ -375,14 +496,12 @@ export function Contact({
                       htmlFor="demo-email"
                       className="mb-1.5 block text-[13.5px] font-semibold text-brand-navy"
                     >
-                      Email{' '}
-                      <span className="font-normal text-slate-400">
-                        (optional)
-                      </span>
+                      Email <span className="text-brand-pink">*</span>
                     </label>
                     <input
                       id="demo-email"
                       type="email"
+                      required
                       value={email}
                       onChange={(e) => {
                         setEmail(e.target.value);
@@ -409,10 +528,11 @@ export function Contact({
                       htmlFor="demo-program"
                       className="mb-1.5 block text-[13.5px] font-semibold text-brand-navy"
                     >
-                      Program / Class <span className="text-brand-blue">*</span>
+                      Course <span className="text-brand-pink">*</span>
                     </label>
                     <select
                       id="demo-program"
+                      required
                       value={selectedProgram}
                       onChange={(e) => {
                         onProgramChange(e.target.value as ProgramId | '');
@@ -428,13 +548,15 @@ export function Contact({
                           : 'border-brand-navy/15'
                       }`}
                     >
-                      <option value="">Select a program</option>
-                      <option value="nursery-8">
-                        NURSERY – 8TH · All Subjects
+                      <option value="">Select a course</option>
+                      <option value="statistics-grad-pg">
+                        Statistics (Graduation &amp; Post Graduation) — 12 weeks
                       </option>
-                      <option value="class-9-12">9TH – 12TH · Mathematics</option>
-                      <option value="grad-pg">
-                        GRADUATION – POST GRADUATION · Statistics
+                      <option value="data-science">
+                        Data Science (Online 1:1) — 12 weeks
+                      </option>
+                      <option value="ai-ml">
+                        Artificial Intelligence (Online 1:1) — 12 weeks
                       </option>
                     </select>
                     {errors.program && (
@@ -459,21 +581,45 @@ export function Contact({
                       rows={4}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Subjects, current challenges, preferred timings..."
+                      placeholder="Your background, country/timezone, goals, and preferred schedule..."
                       className="w-full resize-y rounded-xl border border-brand-navy/15 bg-white px-3.5 py-2.5 text-[14.5px] text-brand-navy placeholder:text-slate-400 focus:outline-2 focus:outline-brand-blue"
                     />
                   </div>
 
+                  {submitError && (
+                    <div
+                      role="alert"
+                      className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13.5px] text-red-800"
+                    >
+                      <AlertCircle
+                        className="mt-0.5 h-4 w-4 shrink-0 text-red-600"
+                        aria-hidden="true"
+                      />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-pink px-6 text-[15px] font-bold text-white shadow-[0_8px_24px_rgba(230,30,110,0.28)] transition-all duration-150 hover:scale-[1.01] hover:bg-brand-pink-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+                    disabled={isSubmitting}
+                    className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-pink px-6 text-[15px] font-bold text-white shadow-[0_8px_24px_rgba(230,30,110,0.28)] transition-all duration-150 hover:scale-[1.01] hover:bg-brand-pink-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:cursor-not-allowed disabled:opacity-75"
                   >
-                    Send Enquiry
-                    <Send className="h-4 w-4" aria-hidden="true" />
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                        Sending Enquiry...
+                      </>
+                    ) : (
+                      <>
+                        Send Enquiry
+                        <Send className="h-4 w-4" aria-hidden="true" />
+                      </>
+                    )}
                   </button>
 
                   <p className="text-center text-[12.5px] text-slate-500">
-                    We&apos;ll only use your details to respond to this enquiry.
+                    Your enquiry goes to studywalk@gmail.com and you&apos;ll
+                    receive a confirmation email right away.
                   </p>
                 </form>
               )}
@@ -498,7 +644,7 @@ export function Contact({
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between gap-4 rounded-xl border border-brand-navy/10 bg-white p-5 transition-all duration-150 hover:border-brand-blue/40 hover:shadow-[0_8px_24px_rgba(7,16,74,0.06)] focus-visible:outline-2 focus-visible:outline-brand-blue"
+                className="group flex flex-col justify-between gap-4 rounded-xl border border-brand-navy/10 bg-white p-5 transition-all duration-150 hover:border-brand-blue/40 hover:shadow-[0_8px_24px_rgba(20,35,94,0.06)] focus-visible:outline-2 focus-visible:outline-brand-blue"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="font-display text-[16px] font-bold text-brand-navy group-hover:text-brand-blue">

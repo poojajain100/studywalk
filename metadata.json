@@ -1,6 +1,6 @@
 {
   "name": "Studywalk",
-  "description": "1:1 tuition in all subjects for Nursery to 8th, Maths for 9th to 12th, and Statistics for graduation and post graduation.",
+  "description": "Global online 1:1 coaching in Statistics (Graduation & Post Graduation), Data Science, and AI with structured 12-week roadmaps.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

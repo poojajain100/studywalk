@@ -29,13 +29,14 @@ export function About() {
             <p className="mt-4 max-w-xl text-[16px] leading-[1.7] text-slate-700">
               Studywalk began in 2017 as an EdTech platform providing tutoring
               and data analytics solutions to students, businesses, and startups
-              until September 2022, helping hundreds of learners along the way.
+              until September 2022, helping hundreds of learners across the USA,
+              Australia, UK, and India.
             </p>
             <p className="mt-3.5 max-w-xl text-[16px] leading-[1.7] text-slate-700">
-              From January 2027, Studywalk is focused exclusively on 1:1
-              tuition—combining patient concept-building with consistent
-              practice, regular feedback to parents, and measurable progress you
-              can see.
+              From January 2027, Studywalk focuses exclusively on global live
+              1:1 teaching in Statistics (Graduation &amp; Post Graduation),
+              Data Science, and Artificial Intelligence — combining patient
+              concept-building with structured roadmaps and measurable progress.
             </p>
 
             <div className="mt-9 space-y-5">

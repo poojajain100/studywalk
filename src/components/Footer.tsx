@@ -49,8 +49,8 @@ export function Footer() {
               <StudywalkLogo variant="dark" showTagline={true} compact={true} />
             </a>
             <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-slate-300">
-              1:1 tuition in {CONTACT_INFO.location} and live online for
-              students across India and overseas.
+              Live 1:1 online courses in Statistics, Data Science &amp; AI for
+              students and professionals worldwide.
             </p>
 
             <div className="mt-5 flex flex-col gap-2 text-[14px]">
