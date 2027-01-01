@@ -178,11 +178,11 @@ export function Contact({
           setSubmitError(data.error);
         } else if (response.status === 404 || response.status === 405) {
           setSubmitError(
-            'The enquiry service is unavailable on this page version. Please refresh or email studywalk@gmail.com directly.',
+            `The enquiry email backend is not active on this deployed URL (HTTP ${response.status}). Please send your enquiry via your email app below.`,
           );
         } else {
           setSubmitError(
-            `Could not send your enquiry right now (status ${response.status}). Please try emailing studywalk@gmail.com directly.`,
+            `Could not send your enquiry right now (HTTP ${response.status}). Please try sending via your email app below.`,
           );
         }
         return;
@@ -596,13 +596,32 @@ export function Contact({
                   {submitError && (
                     <div
                       role="alert"
-                      className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13.5px] text-red-800"
+                      className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13.5px] text-red-800"
                     >
-                      <AlertCircle
-                        className="mt-0.5 h-4 w-4 shrink-0 text-red-600"
-                        aria-hidden="true"
-                      />
-                      <span>{submitError}</span>
+                      <div className="flex items-start gap-2.5">
+                        <AlertCircle
+                          className="mt-0.5 h-4 w-4 shrink-0 text-red-600"
+                          aria-hidden="true"
+                        />
+                        <span>{submitError}</span>
+                      </div>
+                      {selectedProgram && (
+                        <a
+                          href={buildMailtoHref({
+                            name: name.trim(),
+                            phone: phone.trim(),
+                            email: email.trim(),
+                            program: selectedProgram,
+                            message: message.trim(),
+                            submittedAt: '',
+                            emailed: false,
+                          })}
+                          className="mt-3 inline-flex h-9 items-center gap-2 rounded-full border border-red-300 bg-white px-4 text-[13px] font-semibold text-brand-navy transition-colors hover:bg-brand-pale focus-visible:outline-2 focus-visible:outline-brand-blue"
+                        >
+                          <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                          Send via Email App
+                        </a>
+                      )}
                     </div>
                   )}
 
