@@ -58,12 +58,15 @@ function getClientIp(req: Request): string {
 
 function createTransporter() {
   const user = process.env.SMTP_USER?.trim();
-  const pass = process.env.SMTP_PASS?.trim();
-  if (!user || !pass) {
+  const rawPass = process.env.SMTP_PASS?.trim();
+  if (!user || !rawPass) {
     return null;
   }
 
   const host = process.env.SMTP_HOST?.trim() || 'smtp.gmail.com';
+  const pass = host.toLowerCase().includes('gmail.com')
+    ? rawPass.replace(/\s+/g, '')
+    : rawPass;
   const port = Number(process.env.SMTP_PORT) || 465;
   const secure =
     process.env.SMTP_SECURE !== undefined
@@ -82,6 +85,26 @@ async function startServer() {
   const app = express();
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '16kb' }));
+  app.use(
+    (
+      err: { status?: number; type?: string },
+      _req: Request,
+      res: Response,
+      next: express.NextFunction,
+    ) => {
+      if (err && (err.status === 400 || err.status === 413 || err.type === 'entity.parse.failed')) {
+        res.status(err.status === 413 ? 413 : 400).json({
+          ok: false,
+          error:
+            err.status === 413
+              ? 'Your message is too large to send. Please shorten it and try again.'
+              : 'Could not read your enquiry details. Please refresh the page and try again.',
+        });
+        return;
+      }
+      next(err);
+    },
+  );
 
   app.post('/api/enquiry', async (req: Request, res: Response) => {
     const clientIp = getClientIp(req);

@@ -174,10 +174,17 @@ export function Contact({
       };
 
       if (!response.ok || !data.ok) {
-        setSubmitError(
-          data.error ||
-            'Could not send your enquiry right now. Please try emailing studywalk@gmail.com directly.',
-        );
+        if (data.error) {
+          setSubmitError(data.error);
+        } else if (response.status === 404 || response.status === 405) {
+          setSubmitError(
+            'The enquiry service is unavailable on this page version. Please refresh or email studywalk@gmail.com directly.',
+          );
+        } else {
+          setSubmitError(
+            `Could not send your enquiry right now (status ${response.status}). Please try emailing studywalk@gmail.com directly.`,
+          );
+        }
         return;
       }
 
