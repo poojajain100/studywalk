@@ -50,6 +50,7 @@ interface DemoRequest {
   message: string;
   submittedAt: string;
   emailed: boolean;
+  statusNote?: string;
 }
 
 interface ContactProps {
@@ -86,6 +87,8 @@ function loadSavedRequest(): DemoRequest | null {
         message: parsed.message ?? '',
         submittedAt: parsed.submittedAt ?? '',
         emailed: Boolean(parsed.emailed),
+        statusNote:
+          typeof parsed.statusNote === 'string' ? parsed.statusNote : undefined,
       };
     }
     return null;
@@ -106,6 +109,67 @@ function buildMailtoHref(record: DemoRequest): string {
     `Message: ${record.message || '—'}`,
   ].join('\n');
   return `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+interface FormSubmitResponse {
+  success?: boolean | string;
+  message?: string;
+}
+
+async function submitViaFormSubmit(payload: {
+  name: string;
+  phone: string;
+  email: string;
+  program: ProgramId;
+  message: string;
+  website: string;
+}): Promise<{ ok: true; emailed: boolean; statusNote?: string } | { ok: false; error: string }> {
+  const courseLabel = PROGRAM_LABELS[payload.program];
+  const response = await fetch(
+    `https://formsubmit.co/ajax/${CONTACT_INFO.email}`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        name: payload.name,
+        phone: payload.phone,
+        email: payload.email,
+        course: courseLabel,
+        message: payload.message || '—',
+        _subject: `New Studywalk Enquiry: ${courseLabel} — ${payload.name}`,
+        _replyto: payload.email,
+        _template: 'table',
+        _autoresponse: `Hi ${payload.name}, thank you for contacting Studywalk. We received your enquiry for ${courseLabel} and will follow up shortly to schedule your free 30-minute demo class. — Pooja Jain, Studywalk (${CONTACT_INFO.email} | ${CONTACT_INFO.phoneDisplay})`,
+        _honey: payload.website,
+      }),
+    },
+  );
+
+  const result = (await response.json().catch(() => ({}))) as FormSubmitResponse;
+  const succeeded = result.success === true || result.success === 'true';
+
+  if (response.ok && succeeded) {
+    return { ok: true, emailed: true };
+  }
+
+  const msg = typeof result.message === 'string' ? result.message : '';
+  if (/activat/i.test(msg)) {
+    return {
+      ok: true,
+      emailed: false,
+      statusNote: `A one-time form activation link has been sent to ${CONTACT_INFO.email}. Please open that email and click Activate Form, then future enquiries will arrive automatically. You can also send this enquiry now using your email app below.`,
+    };
+  }
+
+  return {
+    ok: false,
+    error:
+      msg ||
+      `Could not deliver your enquiry right now. Please send it directly to ${CONTACT_INFO.email} using the button below.`,
+  };
 }
 
 export function Contact({
@@ -173,19 +237,39 @@ export function Contact({
         submittedAt?: string;
       };
 
-      if (!response.ok || !data.ok) {
-        if (data.error) {
-          setSubmitError(data.error);
-        } else if (response.status === 404 || response.status === 405) {
-          setSubmitError(
-            `The enquiry email backend is not active on this deployed URL (HTTP ${response.status}). Please send your enquiry via your email app below.`,
-          );
-        } else {
-          setSubmitError(
-            `Could not send your enquiry right now (HTTP ${response.status}). Please try sending via your email app below.`,
-          );
+      let emailed = false;
+      let statusNote: string | undefined;
+      let submittedAt = '';
+
+      const isMissingBackend =
+        response.status === 404 ||
+        response.status === 405 ||
+        (response.ok && data.ok === undefined);
+
+      if (isMissingBackend) {
+        const fallback = await submitViaFormSubmit({
+          name: name.trim(),
+          phone: phone.trim(),
+          email: email.trim(),
+          program: selectedProgram,
+          message: message.trim(),
+          website,
+        });
+        if (!fallback.ok) {
+          setSubmitError(fallback.error);
+          return;
         }
+        emailed = fallback.emailed;
+        statusNote = fallback.statusNote;
+      } else if (!response.ok || !data.ok) {
+        setSubmitError(
+          data.error ||
+            `Could not send your enquiry right now (HTTP ${response.status}). Please try sending via your email app below.`,
+        );
         return;
+      } else {
+        emailed = Boolean(data.emailed);
+        submittedAt = data.submittedAt ?? '';
       }
 
       const record: DemoRequest = {
@@ -195,13 +279,14 @@ export function Contact({
         program: selectedProgram,
         message: message.trim(),
         submittedAt:
-          data.submittedAt ||
+          submittedAt ||
           new Date().toLocaleDateString('en-IN', {
             day: 'numeric',
             month: 'short',
             year: 'numeric',
           }),
-        emailed: Boolean(data.emailed),
+        emailed,
+        statusNote,
       };
 
       try {
@@ -347,6 +432,8 @@ export function Contact({
                         </span>
                         .
                       </>
+                    ) : submittedRequest.statusNote ? (
+                      <>{submittedRequest.statusNote}</>
                     ) : (
                       <>
                         Your details are saved below. Automated email delivery
